@@ -68,7 +68,7 @@ pregunta antes de instalar nada.
    tarda uno o dos minutos en escribirse.
 
 A partir de entonces, un aviso te ofrece la lección de cada día a las 7:00, o cuando vuelvas a usar el Mac si
-estaba en reposo. También puedes abrir el marcador directamente.
+estaba apagado o en reposo. También puedes abrir el marcador directamente.
 
 **Conviene saber**
 
@@ -86,8 +86,10 @@ estaba en reposo. También puedes abrir el marcador directamente.
 
 ### El aviso de la mañana
 
-A partir de las 7:00 de cada mañana, un aviso te pregunta si quieres abrir la lección ahora, más tarde (vuelve
-a preguntar dentro de dos horas) o hoy no.
+El aviso aparece a las 7:00 si el Mac está encendido. Si a esa hora está apagado o en reposo, aparece en
+menos de media hora desde que empiezas a usarlo, a cualquier hora hasta las 22:00. Te pregunta si quieres
+abrir la lección ahora, más tarde (vuelve a preguntar dentro de dos horas) o hoy no. Cuando ya has abierto la
+lección del día, deja de preguntar.
 
 <img src="docs/screenshots/reminder.png" width="420" alt="El aviso de la mañana: «Bom dia! La conversación de hoy está lista: «Valeu, Bia!» ¿Empezamos?», con los botones Hoy no, Más tarde y Bora! Vamos">
 
