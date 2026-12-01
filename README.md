@@ -22,8 +22,10 @@ También hice una app parecida para aprender **español**, centrada en el dialec
 [spanish-lessons](https://github.com/laurenball/spanish-lessons), y otra para principiantes de **chino**:
 [chinese-lessons](https://github.com/laurenball/chinese-lessons).
 
-También hay una [edición Miami](https://github.com/laurenball/spanish-lessons-miami) de la app de español, para un
-principiante que acaba de mudarse a Miami.
+La app de español también tiene dos ediciones de ciudad: una [edición Miami](https://github.com/laurenball/spanish-lessons-miami),
+para un principiante que acaba de mudarse a Miami, y una
+[edición Nueva York](https://github.com/laurenball/spanish-lessons-nyc), para un estudiante de nivel intermedio
+que acaba de mudarse a Nueva York.
 
 ---
 
