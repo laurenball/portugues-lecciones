@@ -132,7 +132,8 @@ const norm = t => t.trim().toLowerCase()
   .replace(/^["'“”«»(\[]+|[?!.,;:"'“”«»)\]…]+$/g, '').replace(/\s+/g, ' ');
 const WORD = /[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu;
 
-let S = { tab: 'hoy', date: null, data: null, marks: new Set(), gloss: new Map(), quiz: {}, showEN: true };
+const store = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+let S = { tab: 'hoy', date: null, data: null, marks: new Set(), gloss: new Map(), quiz: {}, showEN: false, slow: store.get('slow', '1') === '1' };
 
 // ------------------------------------------------------------------ tabs
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
@@ -173,8 +174,9 @@ function renderLesson() {
       <h1>${esc(L.title)}</h1>
       <p class="scene">${esc(L.scene)}${L.scene_en ? `<br><span class="hint">${esc(L.scene_en)}</span>` : ''}</p>
       <div class="tools">
-        <button class="btn" id="playAll">🔊 Ouvir tudo</button>
         <button class="btn ${S.showEN ? 'on' : ''}" id="tE">Español</button>
+        <button class="btn" id="playAll">🔊 Ouvir tudo</button>
+        <button class="btn ${S.slow ? 'on' : ''}" id="tS">🐢 Lento</button>
       </div>
       <p class="hint" style="margin:12px 0 0">Toca una palabra que no conozcas para marcarla y ver qué significa. Selecciona varias palabras para preguntar por una frase entera.</p>
     </div>
@@ -184,7 +186,7 @@ function renderLesson() {
       <div>${esc(x.meaning)}</div>
       <div style="font-style:italic;margin-top:4px">«${esc(x.example)}»</div><div class="hint">${esc(x.example_en)}</div>
       <div class="hint">${esc(x.note)}</div></div>`).join('')}</div>` : ''}
-    ${L.grammar_note ? `<div class="card"><h2>Grammar · ${esc(L.grammar_note.title)}</h2><div style="white-space:pre-line">${esc(L.grammar_note.body)}</div></div>` : ''}
+    ${L.grammar_note ? `<div class="card"><h2>Gramática · ${esc(L.grammar_note.title)}</h2><div style="white-space:pre-line">${esc(L.grammar_note.body)}</div></div>` : ''}
     <div class="card"><h2>Entendeu?</h2>${(L.questions || []).map((q, i) => `
       <div class="q" data-q="${i}"><p>${i + 1}. ${esc(q.q)}</p>
       ${q.options.map((o, j) => `<button class="btn opt" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}
@@ -197,9 +199,10 @@ function renderLesson() {
     <div class="card" id="finish"></div>`;
 
   $('#tE').onclick = () => { S.showEN = !S.showEN; renderLesson(); };
+  $('#tS').onclick = () => { S.slow = !S.slow; store.set('slow', S.slow ? '1' : '0'); $('#tS').classList.toggle('on', S.slow); };
   $('#playAll').onclick = () => playLines(S.data.lesson.lines.map((_, i) => i));
   document.querySelectorAll('.w').forEach(w => w.onclick = e => clickWord(e, w));
-  document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => lineAction(b));
+  document.querySelectorAll('[data-act]').forEach(b => b.onclick = e => lineAction(b, e));
   document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.q, +b.dataset.o));
   $('#sendW').onclick = sendWriting;
   if (S.data.writing?.feedback) showFeedback(JSON.parse(S.data.writing.feedback), S.data.writing.answer);
@@ -232,12 +235,13 @@ function lineHTML(l, i) {
     <div class="who">${esc(l.speaker)}</div>
     <div class="text">${html}</div>
     <div class="extra ${S.showEN ? 'show' : ''}" id="e${i}"><b>ES</b>${esc(l.en)}</div>
+    ${l.lit ? `<div class="extra" id="l${i}"><b>Literal</b>${esc(l.lit)}</div>` : ''}
     <div class="lbtns"><button data-act="say" data-i="${i}">🔊</button>
-      <button data-act="e" data-i="${i}">EN</button></div>
+      <button data-act="e" data-i="${i}">ES</button>${l.lit ? `<button data-act="l" data-i="${i}">literal</button>` : ''}</div>
   </div>`;
 }
 
-function lineAction(b) {
+function lineAction(b, e) {
   const i = b.dataset.i;
   if (b.dataset.act === 'say') return playLines([+i]);
   $('#' + b.dataset.act + i)?.classList.toggle('show');
@@ -280,7 +284,7 @@ async function showPop(el, term, g, key, context, already) {
       S.gloss.set(key, { term, ...info });
       if (pop.style.display === 'block') { pop.innerHTML = body(info); wire(); }
       api('/api/update_word', { term, meaning: info.meaning, register: info.register, note: [info.base_form && '→ ' + info.base_form, info.note].filter(Boolean).join(' · ') });
-    } catch (err) { pop.querySelector('.n').textContent = 'Couldn\'t look it up: ' + err.message; }
+    } catch (err) { pop.querySelector('.n').textContent = 'No se pudo buscar: ' + err.message; }
   }
 }
 
@@ -358,11 +362,11 @@ function pickVoice(l) {
   }
   return voices[0];
 }
-function utter(l) { const u = new SpeechSynthesisUtterance(l.text); u.voice = pickVoice(l); u.lang = u.voice?.lang || 'pt-BR'; u.rate = .85; return u; }
+function utter(l) { const u = new SpeechSynthesisUtterance(l.text); u.voice = pickVoice(l); u.lang = u.voice?.lang || 'pt-BR'; u.rate = S.slow ? .65 : .85; return u; }
 // Lines play from the Kokoro audio files made with the lesson; any line without one uses the Mac's voice.
 let cur = null, queue = [];
 function stopAudio() { queue = []; if (cur) { cur.onended = cur.onerror = null; cur.pause(); cur = null; } speechSynthesis.cancel(); }
-function playLines(idx) { stopAudio(); queue = idx.slice(); playNext(); }
+function playLines(idx) { if (S.data.voice === 'none') return; stopAudio(); queue = idx.slice(); playNext(); }
 function playNext() {
   cur = null;
   if (!queue.length) return;
@@ -371,6 +375,7 @@ function playNext() {
   const macVoice = () => { if (fellBack) return; fellBack = true; cur = null; const u = utter(line); u.onend = playNext; speechSynthesis.speak(u); };
   if (!S.data.audio?.[i]) return macVoice();
   const a = cur = new Audio(`/audio/${encodeURIComponent(S.date)}/${i}.wav`);
+  a.playbackRate = S.slow ? 0.75 : 1;
   a.onended = playNext;
   a.onerror = () => { if (cur === a) macVoice(); };
   a.play().catch(() => { if (cur === a) macVoice(); });

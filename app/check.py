@@ -13,14 +13,14 @@ import core
 
 
 def dialog(title, text):
-    script = f'''display dialog "{text}" with title "{title}" buttons {{"Hoje não", "Mais tarde", "Vamos!"}} default button "Vamos!" giving up after 900'''
+    script = f'''display dialog "{text}" with title "{title}" buttons {{"Hoy no", "Más tarde", "Bora! Vamos"}} default button "Bora! Vamos" giving up after 900'''
     r = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
     out = r.stdout
-    if "Vamos!" in out:
+    if "Bora! Vamos" in out:
         return "open"
-    if "Hoje não" in out:
+    if "Hoy no" in out:
         return "dismiss"
-    return "later"  # "Mais tarde", ignored, or dialog failed
+    return "later"  # "Más tarde", ignored, or dialog failed
 
 
 def main(force=False):
@@ -44,8 +44,8 @@ def main(force=False):
     if not force and snooze and dt.datetime.fromisoformat(snooze) > now:
         return
 
-    title = lesson.get("title", "A conversa de hoje").replace('"', "'").replace("\\", "")
-    choice = dialog("Português do dia 🥤", f"Bom dia! La conversación de hoy está lista:\\n\\n«{title}»\\n\\nVamos ler?")
+    title = lesson.get("title", "La conversación de hoy").replace('"', "'").replace("\\", "")
+    choice = dialog("Português do dia 🥤", f"Bom dia!\\nLa conversación de hoy está lista:\\n\\n«{title}»\\n\\n¿Empezamos?")
     if choice == "open":
         subprocess.run(["open", f"http://localhost:{cfg['port']}"])
     elif choice == "dismiss":

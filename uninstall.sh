@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/bin/bash
 for j in server check; do
   launchctl bootout "gui/$(id -u)/com.portugues.$j" 2>/dev/null || true
   rm -f "$HOME/Library/LaunchAgents/com.portugues.$j.plist"

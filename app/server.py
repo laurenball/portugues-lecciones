@@ -115,7 +115,7 @@ class Handler(BaseHTTPRequestHandler):
         known = [r["norm"] for r in con.execute("SELECT norm FROM words WHERE known=1")]
         return self.send(200, {
             "status": "ready", "lesson": lesson, "marks": marks, "known": known,
-            "audio": core.audio_lines(date, len(lesson.get("lines", []))),
+            "audio": core.audio_lines(date, len(lesson.get("lines", []))), "voice": core.config()["voice"],
             "writing": dict(wr) if wr else None, "meta": dict(meta) if meta else None,
         })
 

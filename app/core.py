@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 import sqlite3
 import subprocess
 from pathlib import Path
@@ -14,7 +15,7 @@ DB_PATH = DATA / "portugues.db"
 CONFIG_PATH = ROOT / "config.json"
 LOCK = DATA / "generating.lock"
 AUDIO = DATA / "audio"
-TTS = ROOT.parent / "spanish-lessons" / "tts"  # Kokoro installed by the Spanish lessons repo
+TTS = ROOT / "tts"  # local Kokoro install, see tts/setup.sh
 
 DEFAULT_CONFIG = {
     "port": 8644,
@@ -22,7 +23,16 @@ DEFAULT_CONFIG = {
     "quiet_hour": 22,           # no reminders after this hour
     "snooze_minutes": 120,       # reminder repeats at most every 2 hours
     "start_level": "A1+",        # where the level ladder starts; it then moves by itself (see LEVELS)
-    "claude_path": str(Path.home() / ".local/bin/claude"),
+    "claude_path": shutil.which("claude") or next(
+        (p for p in (str(Path.home() / ".local/bin/claude"), "/opt/homebrew/bin/claude", "/usr/local/bin/claude")
+         if Path(p).exists()), "claude"),
+    # Voice for whole lines: "kokoro" (local open-source model, needs tts/setup.sh), "mac" (the browser's
+    # built-in voices, no setup) or "none". Single words always use the browser's voice.
+    "voice": "kokoro",
+    "kokoro_lang": "p",
+    # Kokoro has one Brazilian female voice, so Dona Cida is Bia's voice, a little slower.
+    "kokoro_voices": {"Alex": ["pm_alex", 1.0], "Bia": ["pf_dora", 1.0], "Cida": ["pf_dora", 0.88]},   # speaker name contains key -> [voice, speed]
+    "kokoro_default": ["pf_dora", 1.0],
     "lesson_model": "",         # "" = your default Claude model
     "quick_model": "haiku",     # used for click-to-explain (fast)
 }
@@ -173,7 +183,7 @@ LESSON_SHAPE = """{
   "scene": "1-2 short, simple sentences setting the scene in Portuguese",
   "scene_en": "Spanish translation of scene",
   "lines": [
-    {"speaker": "Alex|Bia|Dona Cida", "text": "...", "en": "natural Spanish translation"}
+    {"speaker": "Alex|Bia|Dona Cida", "text": "...", "en": "natural Spanish translation", "lit": "literal word-by-word Spanish"}
   ],
   "glossary": [
     {"term": "exact word or multi-word expression as it appears in the text", "meaning": "Spanish meaning in this context", "register": "neutro|coloquial|gíria", "note": "short usage note in Spanish, optional (e.g. base form, gender, a contraction, a false friend or a difference from Spanish)"}
@@ -376,20 +386,25 @@ def load_lesson(date):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def tts_text(line):
+    return line["text"]
+
+
 def make_audio(lesson, lesson_id):
-    """Render each line with Kokoro (the install in ../spanish-lessons/tts, local). Failures are
-    logged, never fatal: the page falls back to the Mac's voice for any line without a file.
-    Kokoro has one Brazilian female voice, so Dona Cida is Bia's voice, a little slower."""
+    """With "voice": "kokoro", render each line to data/audio/<lesson id>/<n>.wav using tts/ (local).
+    Failures are logged, never fatal: the page falls back to the Mac's voice for any line without a file."""
+    cfg = config()
     py = TTS / ".venv" / "bin" / "python"
-    if not py.exists():
+    if cfg["voice"] != "kokoro" or not py.exists():
         return
-    request = {"voices": {"Alex": ["pm_alex", 1.0], "Bia": ["pf_dora", 1.0], "Cida": ["pf_dora", 0.88]},
-               "default": ["pf_dora", 1.0],
-               "lines": [{"speaker": l.get("speaker", ""), "text": l["text"]} for l in lesson["lines"]]}
-    env = dict(os.environ, HF_HUB_OFFLINE="1", PHONEMIZER_ESPEAK_LIBRARY="/opt/homebrew/lib/libespeak-ng.dylib")
-    env["PATH"] = "/opt/homebrew/bin:/usr/bin:/bin:" + env.get("PATH", "")
+    request = {"voices": cfg["kokoro_voices"], "default": cfg["kokoro_default"],
+               "lines": [{"speaker": l.get("speaker", ""), "text": tts_text(l)} for l in lesson["lines"]]}
+    espeak = next((p for p in ("/opt/homebrew/lib/libespeak-ng.dylib", "/usr/local/lib/libespeak-ng.dylib")
+                   if Path(p).exists()), "/opt/homebrew/lib/libespeak-ng.dylib")  # Apple Silicon / Intel Homebrew
+    env = dict(os.environ, HF_HUB_OFFLINE="1", PHONEMIZER_ESPEAK_LIBRARY=espeak)
+    env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" + env.get("PATH", "")
     try:
-        out = subprocess.run([str(py), str(TTS / "speak.py"), "p", str(AUDIO / lesson_id)],
+        out = subprocess.run([str(py), str(TTS / "speak.py"), cfg["kokoro_lang"], str(AUDIO / lesson_id)],
                              input=json.dumps(request, ensure_ascii=False), capture_output=True, text=True,
                              timeout=600, env=env)
         if out.returncode != 0:
