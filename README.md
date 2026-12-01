@@ -84,6 +84,13 @@ estaba en reposo. También puedes abrir el marcador directamente.
 
 ## Una lección
 
+### El aviso de la mañana
+
+A partir de las 7:00 de cada mañana, un aviso te pregunta si quieres abrir la lección ahora, más tarde (vuelve
+a preguntar dentro de dos horas) o hoy no.
+
+<img src="docs/screenshots/notification.png" width="424" alt="El aviso de la mañana: «Bom dia! La conversación de hoy está lista: «Valeu, Bia!» ¿Empezamos?», con los botones Hoy no, Más tarde y Bora! Vamos">
+
 ### La conversación
 
 Cada lección es una escena corta de una historia que continúa, ambientada en Río. Alex acaba de mudarse allí
@@ -141,10 +148,7 @@ de meses, cuando tus valoraciones, tus palabras marcadas, tus respuestas y tu es
 listo, y baja un paso si las lecciones se vuelven demasiado difíciles. El nivel actual aparece junto a la
 fecha.
 
-A partir de las 7:00 de cada mañana, un aviso te pregunta si quieres abrir la lección ahora, más tarde (vuelve
-a preguntar dentro de dos horas) o hoy no. **Mais uma conversa** escribe otra lección cuando quieras.
-
-<img src="docs/screenshots/notification.png" width="424" alt="El aviso de la mañana: «Bom dia! La conversación de hoy está lista: «Valeu, Bia!» ¿Empezamos?», con los botones Hoy no, Más tarde y Bora! Vamos">
+**Mais uma conversa** escribe otra lección cuando quieras.
 
 ---
 
