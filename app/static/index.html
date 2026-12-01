@@ -270,7 +270,7 @@ async function showPop(el, term, g, key, context, already) {
   const pop = $('#pop');
   const body = info => `<div class="t">${esc(term)}${info?.register ? `<span class="tag ${esc(info.register)}">${esc(info.register)}</span>` : ''}</div>
     ${info ? `<div class="m">${esc(info.meaning)}</div>${info.base_form ? `<div class="n">→ ${esc(info.base_form)}</div>` : ''}<div class="n">${esc(info.note || '')}</div>` : '<div class="n">Buscando…</div>'}
-    <div class="acts"><button class="btn" id="unmark">${already ? 'Unmark' : 'Oops, I know it'}</button><button class="btn" id="closePop">OK</button></div>`;
+    <div class="acts"><button class="btn" id="unmark">${already ? 'Desmarcar' : 'Ups, ya la sé'}</button><button class="btn" id="closePop">OK</button></div>`;
   pop.innerHTML = body(g);
   place(pop, el);
   const wire = () => {
