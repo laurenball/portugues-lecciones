@@ -92,7 +92,7 @@ naturalidad, pero se lo explica todo a Alex con paciencia. Dona Cida, la vecina,
 esquina (suco, açaí, pão de queijo) y siempre tiene un dicho a mano. La historia sigue de un día para otro,
 con escenas de la vida cotidiana: la padaria, la playa, el metrô y el ônibus, la feria, el tiempo, WhatsApp.
 
-<img src="docs/screenshots/lesson.png" width="720" alt="El comienzo de una lección: título, escena, opciones y las primeras líneas del diálogo con palabras marcadas">
+<img src="docs/screenshots/lesson.png" width="720" alt="El comienzo de una lección: fecha, título, escena con su traducción, los botones Español, Ouvir tudo y Lento, y la primera línea con su traducción">
 
 - 🔊 Cada línea se puede escuchar en voz alta, o la conversación entera de una vez, con un botón de pausa.
   🐢 **Lento** la reproduce al 75 %.
@@ -106,27 +106,27 @@ registro (neutro, coloquial, gíria) y su forma de diccionario. Las notas señal
 preguntar por una frase entera. Todo lo que marcas se guarda y vuelve en lecciones posteriores hasta que lo
 marques como aprendido.
 
-<img src="docs/screenshots/word.png" width="640" alt="Una palabra resaltada, con una ventana que explica su significado, su registro y su uso">
+<img src="docs/screenshots/word.png" width="640" alt="La palabra «capa» resaltada, con una ventana que explica su significado y avisa de que es un falso amigo parcial">
 
 ### Expressão do dia
 
 Una expresión cotidiana de Brasil que aparece en el diálogo, con su significado, otro ejemplo y cuándo se usa.
 
-<img src="docs/screenshots/expressao.png" width="720" alt="Expressão do dia: una expresión con su significado, un ejemplo y cuándo se usa">
+<img src="docs/screenshots/expressao.png" width="720" alt="Expressão do dia: «Valeu!» con su significado, un ejemplo y cuándo se usa">
 
 ### Gramática y preguntas
 
 Una nota breve de gramática sobre una estructura de la conversación del día, comparada con el español, y dos
 preguntas de comprensión.
 
-<img src="docs/screenshots/grammar-questions.png" width="720" alt="Una nota de gramática sobre «gostar de», seguida de dos preguntas de comprensión respondidas">
+<img src="docs/screenshots/grammar-questions.png" width="720" alt="Una nota de gramática sobre las contracciones no, na, do y da comparadas con el español, seguida de dos preguntas de comprensión">
 
 ### Escreva um pouquinho
 
 Una pequeña tarea ligada a la historia. Recibes la frase corregida, cómo lo diría Bia de manera natural, y una
 breve explicación de cada cambio.
 
-<img src="docs/screenshots/writing.png" width="720" alt="Una respuesta corregida, cómo lo diría Bia y una explicación de cada cambio">
+<img src="docs/screenshots/writing.png" width="720" alt="La tarea de escritura: preguntar el precio de un libro y decir cómo vas a pagar, con palabras de ayuda">
 
 ### Tus palabras y la próxima lección
 
@@ -143,6 +143,8 @@ fecha.
 
 A partir de las 7:00 de cada mañana, un aviso te pregunta si quieres abrir la lección ahora, más tarde (vuelve
 a preguntar dentro de dos horas) o hoy no. **Mais uma conversa** escribe otra lección cuando quieras.
+
+<img src="docs/screenshots/notification.png" width="424" alt="El aviso de la mañana: «Bom dia! La conversación de hoy está lista: «Valeu, Bia!» ¿Empezamos?», con los botones Hoy no, Más tarde y Bora! Vamos">
 
 ---
 
