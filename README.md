@@ -89,7 +89,7 @@ estaba en reposo. También puedes abrir el marcador directamente.
 A partir de las 7:00 de cada mañana, un aviso te pregunta si quieres abrir la lección ahora, más tarde (vuelve
 a preguntar dentro de dos horas) o hoy no.
 
-<img src="docs/screenshots/notification.png" width="424" alt="El aviso de la mañana: «Bom dia! La conversación de hoy está lista: «Valeu, Bia!» ¿Empezamos?», con los botones Hoy no, Más tarde y Bora! Vamos">
+<img src="docs/screenshots/reminder.png" width="420" alt="El aviso de la mañana: «Bom dia! La conversación de hoy está lista: «Valeu, Bia!» ¿Empezamos?», con los botones Hoy no, Más tarde y Bora! Vamos">
 
 ### La conversación
 
