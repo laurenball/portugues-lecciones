@@ -93,6 +93,9 @@ menos de media hora desde que empiezas a usarlo, a cualquier hora hasta las 22:0
 abrir la lección ahora, más tarde (vuelve a preguntar dentro de dos horas) o hoy no. Cuando ya has abierto la
 lección del día, deja de preguntar.
 
+Si no abriste la última lección, al día siguiente no se escribe una nueva: el aviso te vuelve a ofrecer
+esa, así no se te acumulan lecciones sin leer.
+
 <img src="docs/screenshots/reminder.png" width="420" alt="El aviso de la mañana: «Bom dia! La conversación de hoy está lista: «Valeu, Bia!» ¿Empezamos?», con los botones Hoy no, Más tarde y Bora! Vamos">
 
 ### La conversación
